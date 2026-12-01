@@ -2,7 +2,7 @@ name: Sales prediction notebook checks
 
 on:
   push:
-    branches: ["main", "audit/**"]
+    branches: ["main", "audit/**", "repair/**"]
   pull_request:
 
 permissions:
@@ -13,12 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Install notebook dependencies
-        run: python -m pip install --upgrade pip pandas numpy matplotlib seaborn scikit-learn jupyter nbconvert
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Run reusable helper unit tests
+        run: python -m pytest -q
       - name: Execute complete notebook
         run: |
           jupyter nbconvert --to notebook --execute "CodeAlpha_Sales_Prediction_(2).ipynb" --output executed_sales_prediction.ipynb --ExecutePreprocessor.timeout=600
@@ -49,7 +53,7 @@ jobs:
           PY
 
       - name: Upload executed notebook
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: sales-prediction-executed-notebook
           path: executed_sales_prediction.ipynb

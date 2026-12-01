@@ -1,5 +1,10 @@
 # Sales Prediction using Python
 
+## GitHub Actions
+
+[![CI](https://github.com/krishankantpandey359-droid/Sales_Prediction/actions/workflows/notebook-checks.yml/badge.svg?branch=main)](https://github.com/krishankantpandey359-droid/Sales_Prediction/actions/workflows/notebook-checks.yml)
+
+
 ## Project overview
 
 This project explores how advertising expenditure relates to sales. It compares Linear Regression and Random Forest Regression using a held-out test set.
@@ -49,6 +54,19 @@ These metrics are from one fixed split of a small dataset. Re-run the notebook t
 - The final 20% holdout remains separate from cross-validation. It is evaluated after model fitting and does not provide independent-market validation.
 - External validation and additional business variables are needed before making operational decisions.
 
+## Reusable code and tests
+
+Core dataset validation, duplicate handling, seeded train/test splitting, mean-baseline predictions, regression metrics and holdout prediction export are implemented in `src/sales_prediction.py`. Unit tests cover valid and invalid inputs, split dimensions, metric calculations and output generation.
+
+Run the helper tests from the repository root:
+
+```bash
+python -m pytest -q
+```
+
+The notebook still uses its original 80/20 split and performs five-fold cross-validation only on the training partition.
+
+
 ## Run the notebook
 
 Open `CodeAlpha_Sales_Prediction_(2).ipynb` in Jupyter or Google Colab and run all cells from top to bottom.
@@ -68,7 +86,3 @@ The notebook downloads the dataset from the public URL above, so execution requi
 The notebook includes a five-fold shuffled cross-validation comparison on the 80% training partition. It evaluates a mean-prediction baseline, Linear Regression and Random Forest with MAE, RMSE and R². Both the mean and sample standard deviation across folds are reported. The final 20% holdout is kept out of cross-validation and remains the final same-source test set.
 
 The cross-validation step reduces reliance on one random training split, but it does not replace time-based or external-market validation. The observations are small and independently sampled in the supplied dataset; no temporal deployment claim is made.
-
-## Latest GitHub Actions validation
-
-Latest successful main-branch workflow run verified on 26 November 2026: [GitHub Actions run #45801415839](https://github.com/krishankantpandey359-droid/Sales_Prediction/actions/runs/45801415839). This confirms the configured automated checks, not every manual or deployment feature.
