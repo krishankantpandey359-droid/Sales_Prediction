@@ -2,7 +2,7 @@ name: Sales prediction notebook checks
 
 on:
   push:
-    branches: ["main", "audit/**"]
+    branches: ["main", "audit/**", "repair/**"]
   pull_request:
 
 permissions:
