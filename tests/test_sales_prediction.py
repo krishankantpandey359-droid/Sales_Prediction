@@ -98,3 +98,18 @@ def test_save_predictions_creates_parent_and_writes_diagnostics(tmp_path):
     frame = pd.read_csv(target)
     assert list(frame.columns) == ["Actual Sales", "Predicted Sales", "Absolute Error"]
     assert frame["Absolute Error"].tolist() == [1, 1]
+
+
+def test_split_features_target_rejects_empty_or_invalid_data():
+    with pytest.raises(ValueError, match="empty"):
+        split_features_target(sample_frame().iloc[:0])
+    invalid = sample_frame()
+    invalid.loc[0, "TV"] = np.inf
+    with pytest.raises(ValueError, match="infinite"):
+        split_features_target(invalid)
+
+
+@pytest.mark.parametrize("count", [-1, 1.5, True, "2", None])
+def test_mean_baseline_rejects_invalid_prediction_count(count):
+    with pytest.raises(ValueError, match="non-negative integer"):
+        mean_baseline_predictions([1, 2, 3], count)
