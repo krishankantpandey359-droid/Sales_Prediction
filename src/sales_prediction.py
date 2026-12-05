@@ -46,12 +46,25 @@ def clean_sales_data(frame):
 
 
 def split_features_target(frame, test_size=0.2, random_state=42):
-    """Split the existing rows while keeping preprocessing outside the holdout."""
+    """Validate and split rows without fitting preprocessing on the holdout."""
+    if not isinstance(frame, pd.DataFrame):
+        raise TypeError("frame must be a pandas DataFrame")
+    if frame.empty:
+        raise ValueError("Dataset is empty.")
     missing = sorted(set(REQUIRED_COLUMNS).difference(frame.columns))
     if missing:
         raise ValueError(f"Dataset is missing required columns: {missing}")
-    X = frame.loc[:, FEATURE_COLUMNS]
-    y = frame["sales"]
+
+    values = frame.loc[:, REQUIRED_COLUMNS].apply(pd.to_numeric, errors="coerce")
+    if values.isna().any().any():
+        raise ValueError("Dataset contains missing or non-numeric values.")
+    if not np.isfinite(values.to_numpy(dtype=float)).all():
+        raise ValueError("Dataset contains infinite values.")
+    if (values["sales"] < 0).any():
+        raise ValueError("Sales target contains negative values.")
+
+    X = values.loc[:, FEATURE_COLUMNS]
+    y = values["sales"]
     return train_test_split(
         X, y, test_size=test_size, random_state=random_state
     )
@@ -62,8 +75,12 @@ def mean_baseline_predictions(y_train, n_predictions):
     values = np.asarray(y_train, dtype=float)
     if values.size == 0 or not np.isfinite(values).all():
         raise ValueError("y_train must contain finite numeric values")
-    if n_predictions < 0:
-        raise ValueError("n_predictions must be non-negative")
+    valid_count = (
+        isinstance(n_predictions, (int, np.integer))
+        and not isinstance(n_predictions, (bool, np.bool_))
+    )
+    if not valid_count or n_predictions < 0:
+        raise ValueError("n_predictions must be a non-negative integer")
     return np.full(n_predictions, values.mean(), dtype=float)
 
 
