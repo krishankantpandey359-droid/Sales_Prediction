@@ -42,6 +42,7 @@ def test_load_sales_data_rejects_missing_columns(tmp_path):
 def test_load_sales_data_rejects_invalid_numeric_values(tmp_path, bad_value):
     source = tmp_path / "bad.csv"
     frame = sample_frame()
+    frame["TV"] = frame["TV"].astype(object)
     frame.loc[0, "TV"] = bad_value
     frame.to_csv(source, index=False)
     with pytest.raises(ValueError):
@@ -104,6 +105,7 @@ def test_split_features_target_rejects_empty_or_invalid_data():
     with pytest.raises(ValueError, match="empty"):
         split_features_target(sample_frame().iloc[:0])
     invalid = sample_frame()
+    invalid["TV"] = invalid["TV"].astype(object)
     invalid.loc[0, "TV"] = np.inf
     with pytest.raises(ValueError, match="infinite"):
         split_features_target(invalid)
