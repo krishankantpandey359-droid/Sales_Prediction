@@ -89,4 +89,4 @@ The cross-validation step reduces reliance on one random training split, but it 
 
 ## Latest GitHub Actions validation
 
-Latest successful main-branch GitHub Actions run verified on 1 December 2026: [run #46624305117](https://github.com/krishankantpandey359-droid/Sales_Prediction/actions/runs/46624305117). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #47518950347](https://github.com/krishankantpandey359-droid/Sales_Prediction/actions/runs/47518950347). This confirms the configured automated checks for that commit, not every manual or deployment feature.
