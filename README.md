@@ -87,6 +87,6 @@ The notebook includes a five-fold shuffled cross-validation comparison on the 80
 
 The cross-validation step reduces reliance on one random training split, but it does not replace time-based or external-market validation. The observations are small and independently sampled in the supplied dataset; no temporal deployment claim is made.
 
-## Latest GitHub Actions validation
+## GitHub Actions status
 
-Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #47518950347](https://github.com/krishankantpandey359-droid/Sales_Prediction/actions/runs/47518950347). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+For the current workflow status and complete run history, see the [GitHub Actions page](https://github.com/krishankantpandey359-droid/Sales_Prediction/actions). The CI badge near the top of this README links to the project's configured workflow.
