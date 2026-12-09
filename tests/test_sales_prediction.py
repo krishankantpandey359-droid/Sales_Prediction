@@ -1,3 +1,4 @@
+import io
 import numpy as np
 import pandas as pd
 import pytest
@@ -5,6 +6,7 @@ import pytest
 from src.sales_prediction import (
     clean_sales_data,
     load_sales_data,
+    load_pinned_advertising_data,
     mean_baseline_predictions,
     regression_metrics,
     save_predictions,
@@ -115,3 +117,31 @@ def test_split_features_target_rejects_empty_or_invalid_data():
 def test_mean_baseline_rejects_invalid_prediction_count(count):
     with pytest.raises(ValueError, match="non-negative integer"):
         mean_baseline_predictions([1, 2, 3], count)
+
+
+def test_load_pinned_advertising_data_verifies_sha256(monkeypatch):
+    from src import sales_prediction
+
+    frame = sample_frame()
+    payload = frame.to_csv(index=False).encode("utf-8")
+    expected = __import__("hashlib").sha256(payload).hexdigest()
+    monkeypatch.setattr(sales_prediction, "ADVERTISING_SOURCE_SHA256", expected)
+    monkeypatch.setattr(
+        sales_prediction,
+        "urlopen",
+        lambda url, timeout: io.BytesIO(payload),
+    )
+
+    result = load_pinned_advertising_data()
+    pd.testing.assert_frame_equal(result, frame)
+
+
+def test_load_pinned_advertising_data_rejects_checksum_mismatch(monkeypatch):
+    from src import sales_prediction
+
+    payload = sample_frame().to_csv(index=False).encode("utf-8")
+    monkeypatch.setattr(sales_prediction, "urlopen", lambda url, timeout: io.BytesIO(payload))
+    monkeypatch.setattr(sales_prediction, "ADVERTISING_SOURCE_SHA256", "0" * 64)
+
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        load_pinned_advertising_data()
