@@ -74,7 +74,7 @@ The notebook still uses its original 80/20 split and performs five-fold cross-va
 
 ## Run the notebook
 
-Open `CodeAlpha_Sales_Prediction_(2).ipynb` in Jupyter or Google Colab and run all cells from top to bottom.
+Open `Sales_Prediction_Analysis.ipynb` in Jupyter or Google Colab and run all cells from top to bottom.
 
 ## Requirements
 
