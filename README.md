@@ -11,11 +11,16 @@ This project explores how advertising expenditure relates to sales. It compares 
 
 ## Dataset
 
-The notebook loads the Advertising dataset from the public `selva86/datasets` GitHub repository.
+The notebook loads the Advertising dataset from `selva86/datasets` at immutable commit [`54c796f4124ab4dfbf17906d6113a0428682fb7d`](https://github.com/selva86/datasets/commit/54c796f4124ab4dfbf17906d6113a0428682fb7d). It verifies the downloaded file against the SHA-256 checksum before analysis.
 
 - Rows: 200
 - Features: `TV`, `radio`, `newspaper`
 - Target: `sales`
+- Immutable source URL: `https://raw.githubusercontent.com/selva86/datasets/54c796f4124ab4dfbf17906d6113a0428682fb7d/Advertising.csv`
+- Upstream Git blob SHA: `95194fa382e897cbe6640edda6288ab7bf5d857f`
+- Source file size: 4,756 bytes
+- SHA-256: `4efa749627f6e438dcd4cdde86010b7a6f450c4960991a69f4623ee21e621870`
+- Source file commit date: 5 November 2021
 
 The notebook validates the required columns, numeric values, missing values and finite values before analysis. It removes exact duplicate rows and reports how many it removes. The notebook does not silently impute missing data.
 
