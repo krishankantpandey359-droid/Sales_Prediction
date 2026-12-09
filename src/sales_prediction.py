@@ -1,6 +1,9 @@
 """Reusable, validated helpers for the advertising sales prediction notebook."""
 
 from pathlib import Path
+from urllib.request import urlopen
+from io import BytesIO
+import hashlib
 
 import numpy as np
 import pandas as pd
@@ -9,6 +12,27 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 REQUIRED_COLUMNS = ("TV", "radio", "newspaper", "sales")
 FEATURE_COLUMNS = ("TV", "radio", "newspaper")
+
+ADVERTISING_SOURCE_COMMIT = "54c796f4124ab4dfbf17906d6113a0428682fb7d"
+ADVERTISING_SOURCE_URL = "https://raw.githubusercontent.com/selva86/datasets/54c796f4124ab4dfbf17906d6113a0428682fb7d/Advertising.csv"
+ADVERTISING_SOURCE_SHA256 = "4efa749627f6e438dcd4cdde86010b7a6f450c4960991a69f4623ee21e621870"
+
+
+def load_pinned_advertising_data(timeout: int = 30) -> pd.DataFrame:
+    """Download the pinned Advertising.csv revision and verify its exact bytes."""
+    if isinstance(timeout, bool) or not isinstance(timeout, int) or timeout <= 0:
+        raise ValueError("timeout must be a positive integer")
+    with urlopen(ADVERTISING_SOURCE_URL, timeout=timeout) as response:
+        payload = response.read()
+    actual_hash = hashlib.sha256(payload).hexdigest()
+    if actual_hash != ADVERTISING_SOURCE_SHA256:
+        raise ValueError(
+            "Advertising dataset SHA-256 mismatch: "
+            f"expected {ADVERTISING_SOURCE_SHA256}, got {actual_hash}"
+        )
+    return load_sales_data(BytesIO(payload))
+
+
 
 
 def load_sales_data(source):
