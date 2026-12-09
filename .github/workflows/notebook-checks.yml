@@ -25,7 +25,7 @@ jobs:
         run: python -m pytest -q
       - name: Execute complete notebook
         run: |
-          jupyter nbconvert --to notebook --execute "CodeAlpha_Sales_Prediction_(2).ipynb" --output executed_sales_prediction.ipynb --ExecutePreprocessor.timeout=600
+          jupyter nbconvert --to notebook --execute "Sales_Prediction_Analysis.ipynb" --output executed_sales_prediction.ipynb --ExecutePreprocessor.timeout=600
       - name: Verify executed notebook outputs
         run: |
           python - <<'PY'
@@ -78,8 +78,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "artifact/executed_sales_prediction.ipynb" "CodeAlpha_Sales_Prediction_(2).ipynb"
-          git add "CodeAlpha_Sales_Prediction_(2).ipynb"
+          cp "artifact/executed_sales_prediction.ipynb" "Sales_Prediction_Analysis.ipynb"
+          git add "Sales_Prediction_Analysis.ipynb"
           if ! git diff --cached --quiet; then
             git commit -m "chore: save verified notebook execution outputs"
             git push
