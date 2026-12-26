@@ -96,3 +96,7 @@ The cross-validation step reduces reliance on one random training split, but it 
 ## GitHub Actions validation
 
 Check the [GitHub Actions workflow history](https://github.com/krishankantpandey359-droid/Sales_Prediction/actions/workflows/notebook-checks.yml) for the latest run and its commit. A successful run confirms only the configured automated checks for that commit, not every manual or deployment feature.
+
+## Internship dataset context
+
+The working dataset used for this internship assignment was provided to me by the company during my internship. This describes how I received the data for the assignment. It does not claim that I created the underlying dataset or that the company was its original publisher. Any upstream public dataset source, attribution, and licence identified elsewhere in this README remain applicable. If the original publisher, licence, or redistribution rights are not documented, they remain unverified.
